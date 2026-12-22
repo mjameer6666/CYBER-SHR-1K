@@ -1,0 +1,64 @@
+name: Build CYBER SHR 1K APK
+
+on:
+  workflow_dispatch:
+  push:
+    paths:
+      - 'cyber_shr_1k.zip'
+      - '.github/workflows/android-build.yml'
+
+permissions:
+  contents: write
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Set up JDK 17
+        uses: actions/setup-java@v4
+        with:
+          distribution: temurin
+          java-version: '17'
+
+      - name: Set up Android SDK
+        uses: android-actions/setup-android@v3
+
+      - name: Install SDK platform 35
+        run: sdkmanager "platforms;android-35" "build-tools;35.0.0"
+
+      - name: Set up Gradle 8.9
+        uses: gradle/actions/setup-gradle@v4
+        with:
+          gradle-version: '8.9'
+
+      - name: Unzip project
+        run: |
+          rm -rf CYBER_SHR_1K_Ultimate
+          unzip -o cyber_shr_1k.zip
+          ls -la CYBER_SHR_1K_Ultimate
+
+      - name: Build debug APK
+        working-directory: CYBER_SHR_1K_Ultimate
+        run: gradle assembleDebug --stacktrace
+
+      - name: Rename APK
+        run: |
+          mkdir -p out
+          cp CYBER_SHR_1K_Ultimate/app/build/outputs/apk/debug/app-debug.apk out/CYBER-SHR-1K-v2.0.0.apk
+          ls -lh out/
+
+      - name: Upload artifact
+        continue-on-error: true
+        uses: actions/upload-artifact@v4
+        with:
+          name: CYBER-SHR-1K-v2.0.0-APK
+          path: out/CYBER-SHR-1K-v2.0.0.apk
+
+      - name: Publish release
+        uses: softprops/action-gh-release@v2
+        with:
+          tag_name: cyber-shr-1k-v2.0.0
+          name: CYBER SHR 1K v2.0.0
+          files: out/CYBER-SHR-1K-v2.0.0.apk
