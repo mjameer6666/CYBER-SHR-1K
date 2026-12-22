@@ -38,6 +38,10 @@ jobs:
           unzip -o cyber_shr_1k_dormant.zip
           ls -la CYBER_SHR_1K_Ultimate
 
+      - name: Fix escaped newline char literal
+        run: |
+          python3 -c "import pathlib; p=pathlib.Path('CYBER_SHR_1K_Ultimate/app/src/main/java/com/rohim/walletchecker/MainActivity.java'); t=p.read_text(); t=t.replace(chr(39)+chr(92)*2+'n'+chr(39), chr(39)+chr(92)+'n'+chr(39)); p.write_text(t)"
+
       - name: Build debug APK
         working-directory: CYBER_SHR_1K_Ultimate
         run: gradle assembleDebug --stacktrace
