@@ -1,10 +1,10 @@
-name: Build Jameer AI APK
+name: Build Jameer Command APK
 
 on:
   workflow_dispatch:
   push:
     paths:
-      - 'jameer_ai.zip'
+      - 'jameer_command.zip'
       - '.github/workflows/android-build.yml'
 
 permissions:
@@ -30,26 +30,26 @@ jobs:
           gradle-version: '8.9'
       - name: Unzip project
         run: |
-          rm -rf Jameer_AI
-          unzip -o jameer_ai.zip
-          ls -la Jameer_AI
+          rm -rf Jameer_Command
+          unzip -o jameer_command.zip
+          ls -la Jameer_Command
       - name: Build debug APK
-        working-directory: Jameer_AI
+        working-directory: Jameer_Command
         run: gradle assembleDebug --stacktrace
       - name: Rename APK
         run: |
           mkdir -p out
-          cp Jameer_AI/app/build/outputs/apk/debug/app-debug.apk out/Jameer-AI-v1.0.0.apk
+          cp Jameer_Command/app/build/outputs/apk/debug/app-debug.apk out/Jameer-Command-v1.0.0.apk
           ls -lh out/
       - name: Upload artifact
         continue-on-error: true
         uses: actions/upload-artifact@v4
         with:
-          name: Jameer-AI-v1.0.0-APK
-          path: out/Jameer-AI-v1.0.0.apk
+          name: Jameer-Command-v1.0.0-APK
+          path: out/Jameer-Command-v1.0.0.apk
       - name: Publish release
         uses: softprops/action-gh-release@v2
         with:
-          tag_name: jameer-ai-v1.0.0
-          name: Jameer AI v1.0.0
-          files: out/Jameer-AI-v1.0.0.apk
+          tag_name: jameer-command-v1.0.0
+          name: Jameer Command v1.0.0
+          files: out/Jameer-Command-v1.0.0.apk
