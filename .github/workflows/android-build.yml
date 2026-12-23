@@ -1,10 +1,10 @@
-name: Build CYBER SHR 1K APK
+name: Build CYBER SHR 1K Dormant Scanner v3 APK
 
 on:
   workflow_dispatch:
   push:
     paths:
-      - 'cyber_shr_1k_bangla.zip'
+      - 'cyber_shr_1k_v3.zip'
       - '.github/workflows/android-build.yml'
 
 permissions:
@@ -34,30 +34,30 @@ jobs:
 
       - name: Unzip project
         run: |
-          rm -rf CYBER_SHR_1K_Ultimate
-          unzip -o cyber_shr_1k_bangla.zip
-          ls -la CYBER_SHR_1K_Ultimate
+          rm -rf CYBER_SHR_1K_DormantScanner_v3
+          unzip -o cyber_shr_1k_v3.zip
+          ls -la CYBER_SHR_1K_DormantScanner_v3
 
       - name: Build debug APK
-        working-directory: CYBER_SHR_1K_Ultimate
+        working-directory: CYBER_SHR_1K_DormantScanner_v3
         run: gradle assembleDebug --stacktrace
 
       - name: Rename APK
         run: |
           mkdir -p out
-          cp CYBER_SHR_1K_Ultimate/app/build/outputs/apk/debug/app-debug.apk out/CYBER-SHR-1K-v2.2.0.apk
+          cp CYBER_SHR_1K_DormantScanner_v3/app/build/outputs/apk/debug/app-debug.apk out/CYBER-SHR-1K-DormantScanner-v3.0.0.apk
           ls -lh out/
 
       - name: Upload artifact
         continue-on-error: true
         uses: actions/upload-artifact@v4
         with:
-          name: CYBER-SHR-1K-v2.2.0-APK
-          path: out/CYBER-SHR-1K-v2.2.0.apk
+          name: CYBER-SHR-1K-DormantScanner-v3.0.0-APK
+          path: out/CYBER-SHR-1K-DormantScanner-v3.0.0.apk
 
       - name: Publish release
         uses: softprops/action-gh-release@v2
         with:
-          tag_name: cyber-shr-1k-v2.2.0
-          name: CYBER SHR 1K v2.2.0
-          files: out/CYBER-SHR-1K-v2.2.0.apk
+          tag_name: cyber-shr-1k-dormant-v3.0.0
+          name: CYBER SHR 1K Dormant Scanner v3.0.0
+          files: out/CYBER-SHR-1K-DormantScanner-v3.0.0.apk
