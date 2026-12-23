@@ -1,10 +1,10 @@
-name: Build CYBER SHR 1K BTC Scanner APK
+name: Build Jameer AI APK
 
 on:
   workflow_dispatch:
   push:
     paths:
-      - 'cyber_shr_1k_btc_scanner.zip'
+      - 'jameer_ai.zip'
       - '.github/workflows/android-build.yml'
 
 permissions:
@@ -15,49 +15,41 @@ jobs:
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v4
-
       - name: Set up JDK 17
         uses: actions/setup-java@v4
         with:
           distribution: temurin
           java-version: '17'
-
       - name: Set up Android SDK
         uses: android-actions/setup-android@v3
         with:
           packages: 'platform-tools platforms;android-35 build-tools;35.0.0'
-
       - name: Set up Gradle 8.9
         uses: gradle/actions/setup-gradle@v4
         with:
           gradle-version: '8.9'
-
       - name: Unzip project
         run: |
-          rm -rf CYBER_SHR_1K_BTC_Scanner
-          unzip -o cyber_shr_1k_btc_scanner.zip
-          ls -la CYBER_SHR_1K_BTC_Scanner
-
+          rm -rf Jameer_AI
+          unzip -o jameer_ai.zip
+          ls -la Jameer_AI
       - name: Build debug APK
-        working-directory: CYBER_SHR_1K_BTC_Scanner
+        working-directory: Jameer_AI
         run: gradle assembleDebug --stacktrace
-
       - name: Rename APK
         run: |
           mkdir -p out
-          cp CYBER_SHR_1K_BTC_Scanner/app/build/outputs/apk/debug/app-debug.apk out/CYBER-SHR-1K-BTCScanner-v0.2.0.apk
+          cp Jameer_AI/app/build/outputs/apk/debug/app-debug.apk out/Jameer-AI-v1.0.0.apk
           ls -lh out/
-
       - name: Upload artifact
         continue-on-error: true
         uses: actions/upload-artifact@v4
         with:
-          name: CYBER-SHR-1K-BTCScanner-v0.2.0-APK
-          path: out/CYBER-SHR-1K-BTCScanner-v0.2.0.apk
-
+          name: Jameer-AI-v1.0.0-APK
+          path: out/Jameer-AI-v1.0.0.apk
       - name: Publish release
         uses: softprops/action-gh-release@v2
         with:
-          tag_name: cyber-shr-1k-btc-scanner-v0.2.0
-          name: CYBER SHR 1K BTC Scanner v0.2.0
-          files: out/CYBER-SHR-1K-BTCScanner-v0.2.0.apk
+          tag_name: jameer-ai-v1.0.0
+          name: Jameer AI v1.0.0
+          files: out/Jameer-AI-v1.0.0.apk
