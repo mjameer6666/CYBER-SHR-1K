@@ -39,17 +39,17 @@ jobs:
       - name: Rename APK
         run: |
           mkdir -p out
-          cp CYBER_SHR_Signal_V4/app/build/outputs/apk/debug/app-debug.apk out/CYBER-SHR-Signal-V4-v4.0.0.apk
+          cp CYBER_SHR_Signal_V4/app/build/outputs/apk/debug/app-debug.apk out/CYBER-SHR-Signal-V4-v4.1.0.apk
           ls -lh out/
       - name: Upload artifact
         continue-on-error: true
         uses: actions/upload-artifact@v4
         with:
-          name: CYBER-SHR-Signal-V4-v4.0.0-APK
-          path: out/CYBER-SHR-Signal-V4-v4.0.0.apk
+          name: CYBER-SHR-Signal-V4-v4.1.0-APK
+          path: out/CYBER-SHR-Signal-V4-v4.1.0.apk
       - name: Publish release
         uses: softprops/action-gh-release@v2
         with:
-          tag_name: cyber-shr-signal-v4.0.0
-          name: CYBER SHR Signal V4 v4.0.0
-          files: out/CYBER-SHR-Signal-V4-v4.0.0.apk
+          tag_name: cyber-shr-signal-v4.1.0
+          name: CYBER SHR Signal V4 v4.1.0
+          files: out/CYBER-SHR-Signal-V4-v4.1.0.apk
